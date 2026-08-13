@@ -1,0 +1,48 @@
+main {
+ min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .form-container {
+       width: 90%;
+    max-width: 420px;
+    padding: 2rem;
+    border-radius: 12px;
+    // border: 1px solid rgb(63, 62, 62);
+        display: flex;
+        // align-items: center;
+        // justify-content: center;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        font-size: x-large;
+
+        input {
+            border: none;
+            outline: none;
+            padding-inline: 1rem;
+            padding-block: 0.75rem;
+            border-radius: 0.75rem;
+            font-weight: bold;
+            font-size: medium;
+        }
+    }
+
+    a {
+        color: rgb(241, 106, 106);
+        text-decoration: none;
+        
+    }
+}

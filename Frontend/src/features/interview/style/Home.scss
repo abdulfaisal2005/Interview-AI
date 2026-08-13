@@ -1,0 +1,32 @@
+.home {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .interview-input-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+textarea {
+    height: 100%;
+    width: 700px;
+    outline: none;
+}
+
+
+
+.left {
+    background-color: red;
+    align-self: stretch;
+}
+
+.right {
+    background-color: green;
+}
+
+}
+
