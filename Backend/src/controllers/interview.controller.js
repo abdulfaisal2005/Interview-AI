@@ -28,3 +28,40 @@ export async function generateInterviewReportController(req,res) {
     })
 }
 
+/**
+ * @description Controller to get interview report by InterviewId
+ */
+
+export async function generateInterviewReportById(req,res) {
+    const {interviewId} = req.params;
+    const interviewReport = await interviewReportModel.findOne({_id:interviewId,user:req.user.id});
+    if(!interviewReport) {
+        return res.status(404).json({
+            message:"Interview report not found",
+        })
+    }
+
+    res.status(200).json({
+        message:"Interview report fetched Successfully",
+        interviewReport
+    })
+    
+}
+
+export async function getAllInterviewReport(req,res) {
+    const interviewReports = await interviewReportModel.find({user:req.user.id}).sort({createdAt : -1})
+    .select("-resume -selfDescription -jobDescription -_V -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan");
+
+    if(!interviewReports) {
+  return res.status(404).json({
+            message:"Interview report not found",
+        })
+    }
+
+    res.status(200).json({
+        message:"Reports fetched Successfully",
+        interviewReports
+    })
+    
+}
+
