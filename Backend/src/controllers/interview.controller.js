@@ -4,8 +4,13 @@ import interviewReportModel from "../models/interviewReport.model.js";
 
 export async function generateInterviewReportController(req,res) {
 
-    const resumeFile = req.file;
-
+    
+    if (!req.file) {
+        return res.status(400).json({ 
+            success: false, 
+            message: "File upload failed. Ensure the key name is 'resume' and a file is attached." 
+        });
+    }
     const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText();
     const {selfDescription,jobDescription} = req.body;
 
@@ -50,7 +55,7 @@ export async function generateInterviewReportById(req,res) {
 
 export async function getAllInterviewReport(req,res) {
     const interviewReports = await interviewReportModel.find({user:req.user.id}).sort({createdAt : -1})
-    .select("-resume -selfDescription -jobDescription -_V -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan");
+    .select("-resume -selfDescription -jobDescription -__v");
 
     if(!interviewReports) {
   return res.status(404).json({

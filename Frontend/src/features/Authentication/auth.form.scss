@@ -1,4 +1,4 @@
-main {
+.auth-page {
  min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -15,6 +15,12 @@ main {
         // justify-content: center;
         flex-direction: column;
         gap: 1rem;
+    }
+
+    .error-message {
+        color: white;
+        font-size: large;
+        font-weight: 500;
     }
 
     form {

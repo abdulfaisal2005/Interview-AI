@@ -14,8 +14,14 @@ export const useAuth = () => {
             const data = await login({email,password});
             setUser(data.user)
             setAccessToken(data.accessToken);
+            return true;
         } catch(err) {
 
+        if (err.response?.status === 401) {
+            return false;
+        }
+
+        throw err;
         } finally {
             setLoading(false)
         }

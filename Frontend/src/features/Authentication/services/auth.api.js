@@ -26,7 +26,7 @@ export async function login({ email, password }) {
         const response = await api.post("/api/auth/login", {
             email, password
         })
-        //   console.log(response);
+          console.log(response.data);
         return response.data;
     } catch (err) {
      throw err;
@@ -55,7 +55,7 @@ export async function getMe({ accessToken }) {
             headers: {
                 Authorization: `Bearer ${accessToken}`
             }
-        })
+        })        
         return response.data
     } catch (err) {
        throw err;
@@ -66,13 +66,8 @@ export async function getMe({ accessToken }) {
 
 
 export async function refreshToken() {
-
-    try {
-        const response = await api.post("/api/auth/refreshToken")
+        const response = await api.post("/api/auth/refreshToken");        
         return response.data
-    } catch (err) {
-       throw err;
 
-    }
 
 }

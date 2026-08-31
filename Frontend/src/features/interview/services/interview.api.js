@@ -1,5 +1,4 @@
 import axios from "axios";
-import { access } from "fs";
 
 const api = axios.create({
     baseURL:"http://localhost:3000",
@@ -19,6 +18,8 @@ export const generateInterviewReport = async ({jobDescription,selfDescription,re
             "Authorization" : `Bearer ${accessToken}`
         }
     })
+
+    return response.data
   } catch (err) {
     throw  err;
   }

@@ -6,83 +6,32 @@ import mongoose from "mongoose";
  * - Self description : String
  * 
  * - matchScore : Number
- * - Technical Questions : [{question:"",intention:"",answer:""}]
- * - Behavioral questions : [{question:"",intention:"",answer:""}]
- * - Skill gaps : [
- * {skill:"",
- * severity:{type:string,enum:{"low","medium","high"}},
- * 
- * }
- * ]
- * - Preparation plan : [{
- *      day:Number,
- *      focus:String,
- * tasks:[String]
- * }]
+ * - goodAt : [{skill:"",reason:""}]
+ * - needsPractice : [{skill:"",suggestion:""}]
  * 
  */
 
 
-const technicalQuestionSchema = new mongoose.Schema({
-    question : {
+const goodAtSchema = new mongoose.Schema({
+    skill : {
         type:String,
-        required : [true,"Techninal question is required"],
+        required : [true,"Skill is required"],
     },
-    intention : {
+    reason : {
         type:String,
-        required:[true,"Intention is required"]
-    },
-    answer : {
-        type :String,
-        required : [true,"Answer is required"]
+        required:[true,"Reason is required"]
     }
 },{_id: false})
 
-const behavioralQuestionSchema = new mongoose.Schema({
-    question : {
-        type:String,
-        required : [true,"Behavioral question is required"],
-    },
-    intention : {
-        type:String,
-        required:[true,"Intention is required"]
-    },
-    answer : {
-        type :String,
-        required : [true,"Answer is required"]
-    }
-},{
-    _id:false
-})
-
-
-const skillGapSchema = new mongoose.Schema({
+const needsPracticeSchema = new mongoose.Schema({
     skill : {
         type:String,
-        required : [true,"Skill is required"]
+        required : [true,"Skill is required"],
     },
-    severity : {
+    suggestion : {
         type:String,
-        enum : ["low","medium","high"],
-        required:[true,"Severity is required"]
+        required:[true,"Suggestion is required"]
     }
-}, {
-    _id:false
-})
-
-const preparationPlanSchema = new mongoose.Schema({
-    day : {
-        type:Number,
-        required:[true,"Day is required"]
-    },
-    focus : {
-        type:String,
-        required:[true,"Focus is required"],
-    },
-    tasks : [{
-        type:String,
-        required:[true,"Task is required"]
-    }]
 },{
     _id:false
 })
@@ -105,10 +54,8 @@ const interviewReportSchema = new mongoose.Schema({
         min:0,
         max:100
     },
-    technicalQuestions : [technicalQuestionSchema],
-    behavioralQuestions : [behavioralQuestionSchema],
-    skillGaps : [skillGapSchema],
-    preparationPlan : [preparationPlanSchema],
+    goodAt : [goodAtSchema],
+    needsPractice : [needsPracticeSchema],
     user : {
         type:mongoose.Schema.Types.ObjectId,
         ref:"users"

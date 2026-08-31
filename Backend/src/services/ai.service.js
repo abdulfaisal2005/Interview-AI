@@ -10,32 +10,24 @@ const ai = new GoogleGenAI({
 const interviewReportSchema = z.object({
 
     matchScore : z.number().min(0).max(100).describe("A score between 0 to 100 indicating how well the candidate's profile matches the job description"),
-    technicalQuestions : z.array(z.object({
-        question : z.string().describe("The technical question can be asked in the interview"),
-        intention : z.string().describe("The intention of interviewer behind asking this question"),
-        answer : z.string().describe("How to answer this question, what points to cover, what approach to take etc.")
-    })).describe("Technical questions that can be asked in the interview along with their intention and how to answer them").min(4),
-    behavioralQuestions : z.array(z.object({
-        question : z.string().describe("The behavioral question can be asked in the interview"),
-        intention : z.string().describe("The intention of interviewer behind asking this question"),
-        answer : z.string().describe("How to answer this question, what points to cover, what approach to take etc.")
-    })).describe("Behavioral questions that can be asked in the interview along with their intention and how to answer them").min(4),
-    skillGaps : z.array(z.object({
-        skill : z.string().describe("The skill which candidate is lacking"),
-        severity : z.enum(["low","medium","high"]).describe("The severity of this skill gap, i.e how important that skill is!")
-    })).describe("List of skill gaps in the candidate profile along with their severity").min(4),
-    preparationPlan : z.array(z.object({
-        day : z.number().describe("The day number in the preparation plan, starting from 1"),
-        focus : z.string().describe("The main focus of this day in the preparation plan, e.g. data structures, system design, mock interviews etc"),
-        tasks : z.array(z.string().describe("Lists of tasks to be done on this day to follow the preparation plan, e.g. read a specific book or practice questions etc")),
-    })).describe("A day-wise preparation plan for the candidate to follow in order to prepare for the interview effectively").min(7),
+    goodAt : z.array(z.object({
+        skill : z.string().describe("A strength or skill the candidate is already good at"),
+        reason : z.string().describe("Short reason based on the resume, self description, and job description")
+    })).describe("Clear strengths the candidate can confidently mention in interview").min(3),
+    needsPractice : z.array(z.object({
+        skill : z.string().describe("A skill or area the candidate should practice more"),
+        suggestion : z.string().describe("A short practical suggestion to improve this area")
+    })).describe("Important areas where the candidate needs more practice for this role").min(3),
     title:z.string().describe("The title of the job for which the interview report is generated"),
 
 })
 
 async function generateInterviewReport({resume,selfDescription,jobDescription}) { 
 
-    const prompt = `Generate an interview report for a candidate with the following details :
+    const prompt = `Generate a simple interview readiness report for a candidate with the following details.
+    Focus only on what the candidate is good at and what they need to practice.
+    Return only the requested JSON fields.
+
     Resume : ${resume}
     Self Description : ${selfDescription}
     Job Description : ${jobDescription}
@@ -62,7 +54,7 @@ async function generateInterviewReport({resume,selfDescription,jobDescription}) 
             responseJsonSchema: jsonSchema
                 }
     });
-    console.log(response.text);
+    // console.log(response.text);
     
     const parsed = JSON.parse(response.text);
 

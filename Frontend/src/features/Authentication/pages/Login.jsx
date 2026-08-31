@@ -5,38 +5,47 @@ import { useState } from "react";
 
 
 const Login = () =>{
-    const {loading,handlingLogin} = useAuth();
+    const {user,loading,handlingLogin} = useAuth();
     const navigate = useNavigate();
 
     const [email,setEmail] = useState("");
     const [password,setPassword] = useState("");
+    const [errorState,setErrorState] = useState("");
     // console.log("Re Rendering...");
     
 
     // const navigate = useNavigate();
     const handleLogin = async (event) => {
         event.preventDefault();
-       await handlingLogin({email,password});
-       navigate("/");
-        
+       const success = await handlingLogin({email,password});
+         if(success) {
+             navigate("/");
+            } else {
+           setErrorState("Invalid Credentials! Enter Correct Email and Password");
+       }
     }
 
     if(loading) {
         return (
-            <main><h1>Loading....</h1></main>
+            <main className="auth-page"><h1>Loading....</h1></main>
         )
     }
 
     return (
-      <main>
+    <main className="auth-page">
         <div className="form-container">
             <h1>Login</h1>
+                {errorState && (
+                    <p className="error-message">
+                        {errorState}
+                    </p>
+                )}
             <form onSubmit={(event)=>{
                 handleLogin(event);
             }}>
                 <div className="input-group">
                     <label htmlFor="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="Enter email address"
+                    <input type="email" id="email" name="email" placeholder="Enter email address" required
                     onChange={(event)=>{
                         setEmail(event.target.value);
                     }}
@@ -44,7 +53,7 @@ const Login = () =>{
                 </div>
                   <div className="input-group">
                     <label htmlFor="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter password" 
+                    <input type="password" id="password" name="password" placeholder="Enter password" required
                     onChange={(event)=>{
                         setPassword(event.target.value);
                     }}
